@@ -28,7 +28,7 @@ IDE when developing Chromium.
 I strongly recommend using [vim-codefmt][3] for code formatting. It supports
 most file types in Chromium including GN (See [GN docs][4]) and autoformatting.
 However, I don't like to use autoformatting and just bind `:FormatLines` to
-`ctrl-I` for formating a selected visual block.
+`ctrl-I` for formatting a selected visual block.
 
 ```sh
 map <C-I> :FormatLines<CR>
@@ -54,7 +54,7 @@ exec 'source' chtool_path.'/vim/ninja-build.vim'
 filetype plugin indent on
 ```
 
-Chromium provides vimscript files for syntax highliting and file detection of
+Chromium provides vimscript files for syntax highlighting and file detection of
 Mojom, which is the IDL for Mojo interfaces (IPC) among Chromium services. And
 `ninja-build.vim` allows you compile a file with `ctrl-O` or build the specific
 target with `:CrBuild` command. See each Vim files for details.
