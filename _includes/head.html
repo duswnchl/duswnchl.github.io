@@ -1,5 +1,5 @@
-<!-- This file is copied from no-style-please/_include/had.html to add Matomo
-  snippet. Find the smarter way to override the original file. -->
+<!-- Overrides no-style-please/_includes/head.html to add the Matomo snippet,
+  preload IBM Plex Mono, and load KaTeX only on pages with `math: true`. -->
 
 <head>
   <meta charset="utf-8" />
@@ -18,8 +18,11 @@
   {%-feed_meta-%}
 
   <link rel="shortcut icon" type="image/x-icon" href="{{ site.favicon | relative_url }}" />
+  <link rel="preload" href="{{ "/assets/fonts/IBMPlexMono-Regular.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.css" integrity="sha384-OH8qNTHoMMVNVcKdKewlipV4SErXqccxxlg6HC9Cwjr5oZu2AdBej1TndeCirael" crossorigin="anonymous">
+  {%- if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.css" integrity="sha384-OH8qNTHoMMVNVcKdKewlipV4SErXqccxxlg6HC9Cwjr5oZu2AdBej1TndeCirael" crossorigin="anonymous">
+  {%- endif %}
 
   {% if jekyll.environment == "production" %}
     <!-- Matomo -->

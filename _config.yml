@@ -39,7 +39,7 @@ plugins:
   - jekyll-sitemap
 
 theme_config:
-  appearance: "solarized-light" # can be "light", "dark" or "auto"
+  appearance: "solarized-auto" # "solarized-auto", "solarized-light" or "solarized-dark" (see _sass/custom.scss)
   back_home_text: "cd .." # customize text for homepage link in post layout
   date_format: "(%Y-%m-%d)" # customize how date is formatted
   show_description: false # show blog description in home page

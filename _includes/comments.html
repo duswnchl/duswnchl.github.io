@@ -1,3 +1,8 @@
+{%- case site.theme_config.appearance -%}
+  {%- when "solarized-auto", "auto" -%}{%- assign giscus_theme = "preferred_color_scheme" -%}
+  {%- when "solarized-dark", "dark" -%}{%- assign giscus_theme = "dark" -%}
+  {%- else -%}{%- assign giscus_theme = "light" -%}
+{%- endcase -%}
 <div id="comments">
   <script src="https://giscus.app/client.js"
           data-repo="duswnchl/duswnchl.github.io"
@@ -9,7 +14,7 @@
           data-reactions-enabled="1"
           data-emit-metadata="0"
           data-input-position="bottom"
-          data-theme="light"
+          data-theme="{{ giscus_theme }}"
           data-lang="en"
           data-loading="lazy"
           crossorigin="anonymous"

@@ -1,0 +1,157 @@
+// -------------------------------- FONT -------------------------------- //
+// IBM Plex Mono for Latin text, IBM Plex Sans KR for Hangul. Both are
+// self-hosted (SIL OFL, see assets/fonts/IBM-Plex-OFL.txt) so every visitor
+// gets the same fonts without a third-party request.
+@mixin plex-face($family, $file, $weight, $style: normal, $range: null) {
+  @font-face {
+    font-family: $family;
+    src: url("../fonts/#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+    @if $range { unicode-range: $range; }
+  }
+}
+
+@include plex-face("IBM Plex Mono", "IBMPlexMono-Regular", 400);
+@include plex-face("IBM Plex Mono", "IBMPlexMono-Italic", 400, italic);
+@include plex-face("IBM Plex Mono", "IBMPlexMono-Bold", 700);
+
+// Hangul (jamo, compatibility jamo, syllables), CJK punctuation and
+// full-width forms. The browser only downloads these files for pages that
+// contain such characters.
+$hangul-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F,
+               U+AC00-D7AF, U+D7B0-D7FF, U+FF00-FFEF;
+@include plex-face("IBM Plex Sans KR", "IBMPlexSansKR-Regular", 400, normal, $hangul-range);
+@include plex-face("IBM Plex Sans KR", "IBMPlexSansKR-Bold", 700, normal, $hangul-range);
+
+$font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, SFMono-Regular,
+            Menlo, Consolas, monospace;
+
+// ------------------------------- COLORS ------------------------------- //
+// Solarized, with text and link tones adjusted to meet WCAG AA (4.5:1).
+$base03: #002b36;
+$base02: #073642;
+$base01: #586e75;
+$base1:  #93a1a1;
+$base2:  #eee8d5;
+$base3:  #fdf6e3;
+$code-bg: #272822; // matches monokai
+
+$light-text: $base01;   // 5.0:1 on base3
+$light-link: #1a6fb0;   // 4.9:1 on base3, darker Solarized blue
+$dark-text:  #a3b1b1;   // 6.8:1 on base03, brighter than base0
+$dark-link:  #5fb0ee;   // 6.4:1 on base03, lighter Solarized blue
+
+@mixin appearance($bg, $text, $link, $tint, $rule) {
+  background-color: $bg;
+  color: $text;
+
+  a {
+    color: $link;
+    text-decoration-color: rgba($link, 0.4);
+
+    &:hover { text-decoration-color: currentColor; }
+  }
+
+  code { color: $text; background-color: $tint; }
+  blockquote { border-left-color: $rule; }
+  table, th, td { border-color: $rule; }
+  *:target { background: $tint; }
+}
+
+@mixin solarized-light-appearance {
+  @include appearance($base3, $light-text, $light-link, $base2, $base1);
+  code { color: $base02; }
+}
+
+@mixin solarized-dark-appearance {
+  @include appearance($base03, $dark-text, $dark-link, $base02, $base01);
+}
+
+// The theme paints <html> white; match it so overscroll doesn't flash.
+html:has(body[a="solarized-light"]) { background: $base3; }
+html:has(body[a="solarized-dark"])  { background: $base03; color-scheme: dark; }
+
+body[a="solarized-light"] { @include solarized-light-appearance; }
+body[a="solarized-dark"]  { @include solarized-dark-appearance; }
+
+// "solarized-auto" follows the reader's system setting.
+html:has(body[a="solarized-auto"]) { background: $base3; }
+body[a="solarized-auto"] { @include solarized-light-appearance; }
+
+@media (prefers-color-scheme: dark) {
+  html:has(body[a="solarized-auto"]) { background: $base03; color-scheme: dark; }
+  body[a="solarized-auto"] { @include solarized-dark-appearance; }
+}
+
+// ----------------------------- TYPOGRAPHY ----------------------------- //
+body {
+  font-family: $font-mono;
+  line-height: 1.6;
+}
+
+// Korean pages (front matter `lang: ko`): break lines between words, not
+// inside them.
+:lang(ko) {
+  word-break: keep-all;
+}
+
+h1, h2, h3, h4, h5, h6 { line-height: 1.3; }
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+blockquote {
+  font-style: normal; // upright reads better for long quotes; Hangul has no italic
+  border: 0;
+  border-left: 3px solid;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.25rem 1rem;
+}
+
+// -------------------------------- CODE -------------------------------- //
+// Code blocks stay dark (monokai) in both appearances. The leading `body` makes
+// the block selector more specific than the appearance's inline `code` colors.
+code {
+  font-family: $font-mono;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+body div.highlighter-rouge code,
+.highlight pre {
+  color: #f8f8f2;
+  background-color: $code-bg;
+  border-radius: 0;
+}
+
+div.highlighter-rouge code {
+  padding: 1rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.highlight pre { margin: 0; }
+
+// ------------------------------- LAYOUT ------------------------------- //
+.w {
+  max-width: 75ch;
+}
+
+.post-meta {
+  text-align: left;
+  margin-top: -0.5rem;
+
+  .tags { margin-left: 1ch; }
+}
+
+.post-footer { margin: 3rem 0; }
+
+@media (max-width: 600px) {
+  .w { padding: 2rem 1rem; }
+  h1 { font-size: 1.6em; }
+}
