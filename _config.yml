@@ -45,6 +45,17 @@ theme_config:
   show_description: false # show blog description in home page
   lowercase_titles: true # show titles in lowercase in lists
 
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post-with-comments
+
+exclude:
+  - README.md
+  - LICENSE
+
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
